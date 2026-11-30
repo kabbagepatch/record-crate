@@ -176,6 +176,20 @@ const barHeight = (count: number, max: number) =>
       </div>
     </div>
 
+    <hr />
+
+    <div class="user-buttons">
+      <a href="https://forms.gle/shxtP7EBX5MEeqgc9" target="_blank">
+        <button>
+          Export your data
+        </button>
+      </a>
+      <a href="https://forms.gle/yNu8mcjJYEMFwxTK6" target="_blank">
+        <button class="delete">
+          Request Account Deletion
+        </button>
+      </a>
+    </div>
   </div>
 </template>
 
@@ -191,7 +205,7 @@ const barHeight = (count: number, max: number) =>
   }
 
   .stats {
-    padding-bottom: 80px;
+    padding-bottom: 60px;
   }
 
   .chips {
@@ -326,5 +340,23 @@ const barHeight = (count: number, max: number) =>
   .top-item-count {
     font-size: 13px;
     color: var(--color-text-muted);
+  }
+
+  .user-buttons {
+    padding: 10px;
+  }
+
+  .user-buttons button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  button.delete {
+    background-color: var(--color-error-muted);
+    border: 1px solid red;
+  }
+
+  a {
+    color: var(--color-white);
   }
 </style>

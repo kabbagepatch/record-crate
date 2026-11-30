@@ -1,7 +1,7 @@
 import { createApp, watch } from 'vue'
 import { createWebHistory, createRouter } from 'vue-router'
 
-import { currentUser, userLoaded } from './firebaseApp';
+import { auth, currentUser, userLoaded } from './firebaseApp';
 import App from './App.vue'
 import './style.css';
 
@@ -31,14 +31,8 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   if (!userLoaded.value) {
-    await new Promise(resolve => {
-      const stop = watch(userLoaded, ready => {
-        if (ready) {
-          stop();
-          resolve(true);
-        }
-      });
-    });
+    if (to.meta.requiresAuth && localStorage.getItem('signed-in')) return;
+    await auth.authStateReady();
   }
 
   if (to.meta.requiresAuth && !currentUser.value) {
@@ -47,6 +41,12 @@ router.beforeEach(async (to) => {
   if (to.meta.requiresAuth && currentUser.value && !currentUser.value.emailVerified && !currentUser.value.isAnonymous) {
     return '/verify-email';
   }
-})
+});
+
+watch(userLoaded, () => {
+  if (!router.currentRoute.value.meta.requiresAuth) return;
+  if (!currentUser.value) router.replace('/login');
+  else if (!currentUser.value.emailVerified && !currentUser.value.isAnonymous) router.replace('/verify-email');
+});
 
 createApp(App).use(router).mount('#app')

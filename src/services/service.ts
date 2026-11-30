@@ -13,6 +13,7 @@ const service = applyCaseMiddleware(axios.create({
   }
 );
 service.interceptors.request.use(async (config) => {
+  await auth.authStateReady();
   const token = await auth.currentUser?.getIdToken();
   config.headers['Authorization'] = `Bearer ${token}`;
 

@@ -33,6 +33,8 @@ export const currentUser = ref<User | null>(null);
 export const userLoaded = ref(false)
 onAuthStateChanged(auth, user => {
   currentUser.value = user;
+  if (user && (user.emailVerified || user.isAnonymous)) localStorage.setItem('signed-in', '1');
+  else localStorage.removeItem('signed-in');
   userLoaded.value = true;
 });
 

@@ -68,6 +68,7 @@ export default defineConfig({
 
     workbox: {
       globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+      globIgnores: ['**/screenshot-*.png'],
       cleanupOutdatedCaches: true,
       clientsClaim: true,
       navigateFallbackDenylist: [
@@ -82,4 +83,12 @@ export default defineConfig({
       type: 'module',
     },
   })],
+  server: {
+    host: true,
+    port: 5173,
+    strictPort: true,
+    watch: {
+      usePolling: true,
+    },
+  }
 })
