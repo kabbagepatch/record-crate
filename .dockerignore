@@ -1,0 +1,6 @@
+secrets
+.env
+.git
+.claude
+node_modules
+dist
