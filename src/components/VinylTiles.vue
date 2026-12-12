@@ -44,7 +44,7 @@ function isDark(hex: string) {
 
   .album-tile {
     position: relative;
-    width: 105px;
+    width: 100px;
     height: 160px;
     background-color: var(--color-tile);
     padding: 6px 8px;
@@ -59,8 +59,8 @@ function isDark(hex: string) {
 
   .album-art {
     position: relative;
-    width: 102px;
-    height: 102px;
+    width: 100px;
+    height: 100px;
   }
 
   .album {

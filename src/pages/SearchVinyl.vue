@@ -21,18 +21,18 @@ const error = ref(false);
 const errorMessage = ref('');
 const search = ref(route.query?.search as string);
 
-const searchAlbum = async (getCatalog = false) => {
-  if (!search.value) return;
+const searchAlbum = async (term: string, getCatalog = true) => {
+  if (!term) return;
 
   if (getCatalog) catalogVinyls.value = await getVinyls();
   existingVinyls.value = catalogVinyls.value.filter(v => (
-      v.album.toLowerCase().includes(search.value.toLowerCase())
-      || v.artist.toLowerCase().includes(search.value.toLowerCase())
+      v.album.toLowerCase().includes(term.toLowerCase())
+      || v.artist.toLowerCase().includes(term.toLowerCase())
     ));
 
   loading.value = true;
   try {
-    const vinylResults = await searchVinyls(search.value);
+    const vinylResults = await searchVinyls(term);
     results.value = vinylResults.map(v => ({
       releaseId: v.releaseId,
       album: v.title,
@@ -58,10 +58,11 @@ const onSearch = (e: Event) => {
     return;
   }
 
-  if (search.value) {
+  if (search.value && search.value.trim()) {
     if (user.value.anonymousDiscogsRequestsRemaining > 0) {
       user.value.anonymousDiscogsRequestsRemaining--;
-      searchAlbum();
+      router.push({ query: { search: search.value.trim() } });
+      searchAlbum(search.value.trim());
     } else {
       alert('You have reached the guest search limit. Please complete sign up to continue.');
     }
@@ -74,8 +75,8 @@ const user = ref<any>(null);
 onMounted(() => {
   getMe().then((me) => {
     user.value = me;
-    if (me && me.email) {
-      searchAlbum(true);
+    if (me && me.email && search.value) {
+      searchAlbum(search.value.trim());
     }
   });
 });

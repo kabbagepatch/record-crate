@@ -135,6 +135,6 @@ if (props.selectedVinyl.releaseId) {
   }
 
   .add-button {
-    border: 1px solid var(--color-white);
+    padding: 0.5em 1em;
   }
 </style>

@@ -8,7 +8,7 @@ import { getVinyls } from '../services/vinyls';
 import type { Vinyl } from '../types';
 import { getMe } from '../services/users.ts';
 
-const vinyls = ref<Vinyl[]>([]);
+const vinyls = ref<Vinyl[]>(JSON.parse(localStorage.getItem('catalog-data') || "[]") || []);
 const loading = ref(false);
 const error = ref(false);
 let vinylData: Vinyl[] = [];
@@ -16,10 +16,11 @@ let vinylData: Vinyl[] = [];
 onMounted(() => window.scrollTo(0, 0));
 
 onMounted(async () => {
-  loading.value = true;
+  loading.value = vinyls.value.length === 0;
   try {
     const data = await getVinyls();
     vinyls.value = data;
+    localStorage.setItem('catalog-data', JSON.stringify(data));
     vinylData = ([] as Vinyl[]).concat(data);
   } catch {
     error.value = true;
@@ -41,8 +42,8 @@ const search = ref('');
 const onSearch = () => {
   if (search.value)
     vinyls.value = vinylData.filter(v => (
-      v.album.toLowerCase().includes(search.value.toLowerCase())
-      || v.artist.toLowerCase().includes(search.value.toLowerCase())
+      v.album.toLowerCase().includes(search.value.toLowerCase().trim())
+      || v.artist.toLowerCase().includes(search.value.toLowerCase().trim())
     ));
   else {
     vinyls.value = ([] as Vinyl[]).concat(vinylData)

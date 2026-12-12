@@ -77,7 +77,7 @@ const deletePlay = async (play: VinylPlay) => {
             {{ nowPlaying.album }}
           </div>
           <div class="now-playing-artist">{{ nowPlaying.artist }}</div>
-          <div class="now-playing-artist">{{ nowPlaying.timestamp }}</div>
+          <div class="now-playing-artist">{{ new Date(nowPlaying.timestamp).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) }}</div>
         </div>
       </div>
     </div>

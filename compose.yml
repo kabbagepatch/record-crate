@@ -5,15 +5,9 @@ services:
       - "8080:8080"
     volumes:
       - ../tracker-services:/app
-      - ../tracker-services/secrets:/secrets:ro
     environment:
       - ENV=development
-      - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS}
-      - FRONTEND_URL=${FRONTEND_URL}
-      - DISCOGS_KEY=${DISCOGS_KEY}
-      - DISCOGS_SECRET=${DISCOGS_SECRET}
-      - PROJECT_ID=${PROJECT_ID}
-      - RECAPTCHA_KEY=${RECAPTCHA_KEY}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/${GOOGLE_APPLICATION_CREDENTIALS}
     command: uvicorn main:app --host 0.0.0.0 --port 8080 --reload
 
   frontend:
@@ -25,7 +19,5 @@ services:
       - /app/node_modules
     environment:
       - VITE_API_BASE_URL=http://localhost:8080
-      - VITE_API_KEY=${VITE_API_KEY}
-      - VITE_RECAPTCHA_KEY=${VITE_RECAPTCHA_KEY}
     depends_on:
       - backend

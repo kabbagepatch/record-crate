@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue';
+
 defineProps<{
   onClose?: any
 }>()
@@ -6,22 +8,18 @@ defineProps<{
 const modalClick = (e: any) => {
   e.stopPropagation();
 }
+
+const dialog = ref<HTMLDialogElement>();
+onMounted(() => dialog.value?.showModal());
 </script>
 
 <template>
-  <div class="backdrop" @click="onClose">
-    <div class="modal" @click="modalClick">
+  <dialog ref="dialog" aria-labelledby="modal-header" @close="onClose" @click.self="onClose">
+    <div class="modal">
       <header class="modal-header">
         <slot name="header">
           This is the default title!
         </slot>
-        <button
-          type="button"
-          class="close-button"
-          @click="onClose"
-        >
-          X
-        </button>
       </header>
 
       <section class="modal-body">
@@ -31,16 +29,17 @@ const modalClick = (e: any) => {
       </section>
 
       <footer class="modal-footer">
+        <button class="cancel-button" @click="onClose">Cancel</button>
         <slot name="footer">
           This is the default footer!
         </slot>
       </footer>
     </div>
-  </div>
+  </dialog>
 </template>
 
 <style scoped>
-.backdrop {
+dialog::backdrop {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -55,6 +54,7 @@ const modalClick = (e: any) => {
 
 .modal {
   background-color: var(--color-bg);
+  color: var(--color-text);
   box-shadow: 2px 2px 5px 1px var(--color-black);
   overflow-x: auto;
   display: flex;
@@ -71,14 +71,26 @@ const modalClick = (e: any) => {
   gap: 12px;
 }
 
+.modal-header {
+  color: var(--color-white);
+  background-color: var(--color-bg-deep);
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+}
+
+.modal-header h2 {
+  font-size: 1.6em;
+}
+
 .modal-footer {
   justify-content: end;
 }
 
-.close-button {
-  font-size: 20px;
-  padding: 0px 10px;
-  margin: 2px;
+.cancel-button {
+  border: 1px solid var(--color-text);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 0.5em 1em;
 }
 
 .modal-body {

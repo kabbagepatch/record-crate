@@ -7,6 +7,7 @@ import VinylDetails from '../components/VinylDetails.vue';
 import AddVinylModal from '../components/AddVinylModal.vue';
 import ActivityList from '../components/ActivityList.vue';
 import * as service from '../services/vinyls';
+import ConfirmationModal from '../components/ConfirmationModal.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -17,6 +18,7 @@ const plays = ref<VinylPlay[]>([]);
 const loading = ref(false);
 const error = ref(false);
 const showEditModal = ref(false);
+const showDeleteModal = ref(false);
 
 const fetchVinylPlays = async (id: string) => {
   try {
@@ -64,13 +66,11 @@ const updateVinyl = async (data: Vinyl) => {
 }
 
 const deleteVinyl = async () => {
-  if (confirm('Are you sure you want to delete this vinyl from your catalog?')) {
-    try {
-      await service.deleteVinyl(vinylId);
-      router.push('/');
-    } catch(e : any) {
-      alert(e.response.data);
-    }
+  try {
+    await service.deleteVinyl(vinylId);
+    router.push('/');
+  } catch(e : any) {
+    alert(e.response.data);
   }
 }
 
@@ -89,6 +89,14 @@ const playVinyl = async () => {
 
 <template>
   <AddVinylModal v-if="showEditModal && vinyl" @close="showEditModal = false" :selected-vinyl="vinyl" @save-vinyl="updateVinyl" />
+  <ConfirmationModal
+    v-if="showDeleteModal && vinyl"
+    title="Delete Confirmation"
+    description="Are you sure you want to delete this vinyl from your catalog? Your plays for the vinyl won't be deleted"
+    buttonText="Confirm"
+    @close="showDeleteModal = false"
+    @confirm="deleteVinyl"
+  />
   <div v-if="error" class="message error">There was an error loading the vinyl. Please try again later</div>
   <div v-else-if="loading" class="message">Loading...</div>
   <div v-else>
@@ -101,7 +109,7 @@ const playVinyl = async () => {
       <button class="icon-button" @click="showEditModal = true">
         <img class="icon" src="../assets/icons/edit.png" />
       </button>
-      <button class="icon-button" @click="deleteVinyl()">
+      <button class="icon-button" @click="showDeleteModal = true">
         <img class="icon" src="../assets/icons/delete.png" />
       </button>
     </div>
