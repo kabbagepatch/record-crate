@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Modal from './Modal.vue';
 
-const props = defineProps<{
+defineProps<{
   title: string,
   description: string,
   buttonText: string,
