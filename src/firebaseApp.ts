@@ -36,9 +36,13 @@ export const auth = initializeAuth(firebaseApp, {
 export const currentUser = ref<User | null>(null);
 export const userLoaded = ref(false)
 onAuthStateChanged(auth, user => {
+  console.log("onAuthStateChanged", user);
   currentUser.value = user;
   if (user && (user.emailVerified || user.isAnonymous)) localStorage.setItem('signed-in', '1');
-  else localStorage.removeItem('signed-in');
+  else {
+    localStorage.removeItem('signed-in');
+    localStorage.removeItem('catalog-data');
+  }
   userLoaded.value = true;
 });
 

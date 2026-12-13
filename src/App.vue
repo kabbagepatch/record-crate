@@ -16,7 +16,8 @@ watch(currentUser, (newValue) => {
     getMe().then((me) => {
       isGuest.value = (me && !me.email);
     }).catch((e) => {
-      console.error(e);
+      if (e?.status !== 404) console.error(e);
+      isGuest.value = true;
     });
   }
 });
@@ -25,6 +26,7 @@ const showModal = ref(false);
 const logoutUser = async () => {
   try {
     await signOut();
+    localStorage.removeItem('catalog-data');
     router.replace('/login');
   } catch (e) {
     console.error(e);
@@ -33,7 +35,7 @@ const logoutUser = async () => {
   }
 }
 const onLogout = () => {
-  if (isGuest) {
+  if (isGuest.value) {
     showModal.value = true;
   } else {
     logoutUser();
@@ -79,6 +81,10 @@ const onLogout = () => {
 </template>
 
 <style scoped>
+  a {
+    text-decoration: none;
+  }
+
   .header {
     display: flex;
     align-items: center;

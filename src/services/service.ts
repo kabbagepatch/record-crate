@@ -14,8 +14,12 @@ const service = applyCaseMiddleware(axios.create({
 );
 service.interceptors.request.use(async (config) => {
   await auth.authStateReady();
-  const token = await auth.currentUser?.getIdToken();
-  config.headers['Authorization'] = `Bearer ${token}`;
+  const user = auth.currentUser;
+  let result = await user?.getIdTokenResult();
+  if (user?.emailVerified && !result?.claims.email_verified) {
+    result = await user.getIdTokenResult(true);
+  }
+  config.headers['Authorization'] = `Bearer ${result?.token}`;
 
   try {
     const appCheckRes = await getToken(appCheck, false);

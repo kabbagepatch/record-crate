@@ -76,11 +76,12 @@ const toggleView = (v : 'tile' | 'list') => {
     <VinylList v-else-if="view == 'list'" :vinyls="vinyls" v-on:vinyl-select="(vinyl : Vinyl) => $router.push(`/${vinyl.id}`)" />
     <VinylTiles v-else :vinyls="vinyls" />
     <div v-if="!loading && user && isGuest" class="guest">
-      <div v-if="vinyls.length < user.vinylLimit">
-        <div>You can add up to {{ user.vinylLimit }} vinyls as a guest.</div>
-        <div><a @click="$router.push('/login')">Sign up</a> to add more.</div>
-      </div>
+      <div v-if="vinyls.length < user.vinylLimit">You can add up to {{ user.vinylLimit }} vinyls as a guest.</div>
       <div v-else>You have reached the guest limit of {{ user.vinylLimit }} vinyls.</div>
+      <div><a @click="$router.push('/login')">Sign up</a> to add more.</div>
+    </div>
+    <div v-if="!error && !loading && vinyls.length > 0" class="subtext">
+      Data provided by <a href="https://www.discogs.com" target="_blank">Discogs</a>
     </div>
   </div>
 </template>
@@ -156,5 +157,12 @@ const toggleView = (v : 'tile' | 'list') => {
   .view-toggle:nth-of-type(2) {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
+  }
+
+  .subtext {
+    font-size: 10px;
+    text-align: right;
+    margin-right: 4px;
+    margin-bottom: 16px;
   }
 </style>

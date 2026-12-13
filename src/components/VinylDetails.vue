@@ -83,6 +83,9 @@ function isDark(hex: string) {
       </div>
     </div>
   </section>
+  <div class="subtext">
+    Data provided by <a :href="`https://www.discogs.com/release/${vinyl?.discogsReleaseId ?? vinyl?.id}`" target="_blank">Discogs</a>
+  </div>
   <br v-if="onAdd" />
 </template>
 
@@ -173,5 +176,12 @@ function isDark(hex: string) {
     border-radius: 50%;
     margin-right: 6px;
     border: 2px solid white;
+  }
+
+  .subtext {
+    font-size: 10px;
+    text-align: right;
+    margin-right: 4px;
+    margin-bottom: 16px;
   }
 </style>

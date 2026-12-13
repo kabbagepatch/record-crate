@@ -148,6 +148,9 @@ const fieldUpdate = () => {
       <p v-if="status" class="status">{{ status }}</p>
       <p v-if="error" class="error">{{ error }}</p>
     </div>
+    <footer>
+      This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC.
+    </footer>
   </div>
 </template>
 
@@ -218,5 +221,15 @@ const fieldUpdate = () => {
 
   p.error {
     color: var(--color-error);
+  }
+
+  footer {
+    font-size: 10px;
+    margin: 8px;
+    margin-bottom: 100px;
+    text-align: justify;
+    position: absolute;
+    bottom: 0;
+    left: 0;
   }
 </style>

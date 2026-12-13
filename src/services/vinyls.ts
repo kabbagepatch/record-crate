@@ -120,7 +120,8 @@ export const deleteVinyl = async (id: string) => {
 }
 
 export const searchVinyls = async (term: string) : Promise<DiscogsVinyl[]> => {
-  const response = await service.get(`vinyls/search?term=${term}`, {
+  const response = await service.get(`vinyls/search`, {
+    params: { term },
     // @ts-ignore
     cache: { update: { [CACHE_KEYS.ME]: 'delete' } }
   });

@@ -177,20 +177,19 @@ const barHeight = (count: number, max: number) =>
       </div>
     </div>
 
-    <hr />
-
-    <div class="user-buttons">
-      <a href="https://forms.gle/shxtP7EBX5MEeqgc9" target="_blank">
-        <button>
-          Export your data
-        </button>
-      </a>
-      <a href="https://forms.gle/yNu8mcjJYEMFwxTK6" target="_blank">
-        <button class="delete">
-          Request Account Deletion
-        </button>
-      </a>
-    </div>
+  </div>
+  <hr />
+  <div class="user-buttons">
+    <a href="https://forms.gle/shxtP7EBX5MEeqgc9" target="_blank">
+      <button>
+        Export your data
+      </button>
+    </a>
+    <a href="https://forms.gle/yNu8mcjJYEMFwxTK6" target="_blank">
+      <button class="delete">
+        Request Account Deletion
+      </button>
+    </a>
   </div>
 </template>
 

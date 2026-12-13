@@ -43,7 +43,7 @@ const searchAlbum = async (term: string, getCatalog = true) => {
   } catch (e: any) {
     console.error(e);
     error.value = true;
-    e?.status === 429
+    e?.status === 403
       ? errorMessage.value = 'You have reached the guest search limit. Please complete sign up to continue.'
       : errorMessage.value = 'An error occurred while searching for albums. Please try again later.';
   } finally {
@@ -60,12 +60,12 @@ const onSearch = (e: Event) => {
   }
 
   if (search.value && search.value.trim()) {
-    if (user.value.anonymousDiscogsRequestsRemaining > 0) {
-      user.value.anonymousDiscogsRequestsRemaining--;
-      router.push({ query: { search: search.value.trim() } });
-    } else {
+    if (search.value.trim().length <= 2) {
       error.value = true;
-      errorMessage.value = 'You have reached the guest search limit. Please complete sign up to continue.';
+      errorMessage.value = 'Please enter at least 3 characters to search';
+    } else if (user.value.email || user.value.anonymousDiscogsRequestsRemaining > 0) {
+      if (!user.value.email) user.value.anonymousDiscogsRequestsRemaining--;
+      router.push({ query: { search: search.value.trim() } });
     }
   } else {
     results.value = [];
@@ -96,10 +96,13 @@ onMounted(() => {
       <img class="icon" src="../assets/icons/search.png" />
     </button>
   </form>
+  <div class="subtext">
+    Data provided by <a :href="search ? `https://www.discogs.com/search/?q=${encodeURIComponent(search)}&type=release` : 'https://www.discogs.com'" target="_blank">Discogs</a>
+  </div>
   <div v-if="error" class="message error">{{ errorMessage }}</div>
   <div v-else-if="loading" class="message">Searching...</div>
   <div v-else-if="!results.length" class="messages">
-    <div class="message">Add New Records to Crate</div>
+    <div class="message">Add New Records to your Crate</div>
     <div v-if="user && !user.email" class="message">
       <div>You have {{ user.anonymousDiscogsRequestsRemaining }} searches remaining</div>
       <div><a @click="$router.push('/login')">Sign up</a> to keep searching.</div>
@@ -132,24 +135,10 @@ onMounted(() => {
     font-weight: normal;
   }
 
-  .back-button {
-    width: 36px;
-    height: 36px;
-    margin: 0;
-    margin-bottom: 8px;
-    padding: 0;
-    background: none;
-  }
-
-  .back-button img {
-    width: 24px;
-    margin-top: 5px;
-  }
-
   .action-bar {
     display: flex;
     align-items: center;
-    margin: 4px 0 12px 0;
+    margin: 4px 0;
   }
 
   .album-search {
@@ -178,12 +167,19 @@ onMounted(() => {
     background-color: var(--color-secondary-deep);
   }
 
+  .subtext {
+    font-size: 10px;
+    text-align: right;
+    margin-right: 4px;
+    margin-bottom: 8px;
+  }
+
   .content {
     padding: 0 4px;
   }
 
   .messages {
-    padding: 32px 0;
+    padding: 16px 0;
   }
 
   .message {

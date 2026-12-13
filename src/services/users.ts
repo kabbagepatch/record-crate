@@ -44,7 +44,7 @@ export const guestSignUp = async (email : string, password : string, name : stri
 }
 
 export const signIn = async (email : string, password : string) => {
-  await signInWithEmailAndPassword(auth, email, password)
+  return await signInWithEmailAndPassword(auth, email, password)
 }
 
 export const signOut = async () => {
