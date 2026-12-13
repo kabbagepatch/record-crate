@@ -18,7 +18,7 @@ export default defineConfig({
       name: 'Record Crate',
       short_name: 'Records',
       description: 'Track your Vinyl Activity and Catalog',
-      theme_color: '#e2c6a7',
+      theme_color: '#311e1c',
       background_color: '#e2c6a7',
       icons: [
         {

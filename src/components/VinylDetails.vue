@@ -115,7 +115,7 @@ function isDark(hex: string) {
   
   .play-button {
     color: var(--color-black);
-    font-size: 22px;
+    font-size: 20px;
     padding: 4px 20px;
     padding-top: 2px;
     font-weight: bold;

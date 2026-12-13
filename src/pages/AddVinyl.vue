@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { AxiosError } from 'axios';
 import { ref, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
+
 import VinylDetails from '../components/VinylDetails.vue';
 import * as service from '../services/vinyls';
 import type { Vinyl } from '../types';
-import { AxiosError } from 'axios';
+import WarningModal from '../components/WarningModal.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -22,6 +24,9 @@ const getDiscogsVinyl = async (id: string) => {
 watch(() => vinylId, getDiscogsVinyl);
 onMounted(() => getDiscogsVinyl(vinylId));
 
+const showWarning = ref(false);
+const warningDescription = ref('');
+
 const onAddVinyl = async () => {
   if (!vinyl.value) return;
 
@@ -32,9 +37,11 @@ const onAddVinyl = async () => {
     console.error(e);
     if (e instanceof AxiosError) {
       if (e.response?.status === 403) {
-        alert('You have reached your vinyl limit. Please complete sign up to add more vinyls.');
+        showWarning.value = true;
+        warningDescription.value = 'You have reached your vinyl limit. Please complete sign up to add more vinyls.';
       } else {
-        alert('An error occurred while adding the vinyl. Please try again.');
+        showWarning.value = true;
+        warningDescription.value = 'An error occurred while adding the vinyl. Please try again.';
       }
     }
   }
@@ -44,6 +51,7 @@ const onAddVinyl = async () => {
 
 <template>
   <VinylDetails :vinyl="vinyl" :on-add="onAddVinyl" />
+  <WarningModal v-if="showWarning" @close="showWarning=false" :description="warningDescription" />
 </template>
 
 <style scoped>

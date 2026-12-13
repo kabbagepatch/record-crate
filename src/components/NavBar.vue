@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
     text-align: center;
     padding-top: 10px;
     background-color: var(--color-bg-deep);
-    font-size: 16px;
+    font-size: 14px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -95,8 +95,6 @@ onBeforeUnmount(() => {
   .selected {
     font-weight: bold;
     background-color: var(--color-bg-deeper);
-    height: 70px;
-    margin-top: -8px;
   }
   
   .icon {
@@ -105,10 +103,6 @@ onBeforeUnmount(() => {
 
   .tab-name {
     margin-bottom: 30px;
-  }
-
-  .selected .tab-name {
-    margin-bottom: 10px;
   }
 
   .add-button-container {

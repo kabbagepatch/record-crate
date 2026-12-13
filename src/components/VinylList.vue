@@ -16,10 +16,6 @@ const selectClick = (vinyl: Vinyl) => {
   if (props.onVinylSelect) props.onVinylSelect(vinyl)
 }
 
-function isDark(hex: string) {
-  return (parseInt(hex.slice(1), 16) >> 16) * 0.299 + ((parseInt(hex.slice(1), 16) >> 8) & 0xff) * 0.587 + (parseInt(hex.slice(1), 16) & 0xff) * 0.114 < 130;
-}
-
 </script>
 
 <template>
@@ -30,7 +26,6 @@ function isDark(hex: string) {
       @click="selectClick(vinyl)"
       :style="{
         backgroundColor: vinyl?.albumColors?.[1] ? vinyl.albumColors[1] + '70' : 'var(--color-tile-hi)',
-        color: vinyl?.albumColors?.[1] && isDark(vinyl?.albumColors?.[1]) ? 'var(--color-text-light)' : 'var(--color-black)'
       }"
     >
       <div class="album-info">
@@ -57,7 +52,7 @@ function isDark(hex: string) {
 
   .album-item {
     background-color: var(--color-tile);
-    padding: 6px;
+    padding: 2px;
     border-radius: 5px;
     display: flex;
     align-items: center;
@@ -71,8 +66,9 @@ function isDark(hex: string) {
   }
 
   .album-art {
-    width: 50px;
-    height: 50px;
+    width: 75px;
+    height: 75px;
+    border-radius: 5px;
   }
 
   .album {
@@ -98,5 +94,6 @@ function isDark(hex: string) {
     font-size: 24px;
     line-height: 0.9em;
     padding: 8px 12px;
+    margin-right: 8px;
   }
 </style>

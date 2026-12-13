@@ -3,11 +3,12 @@ import { ref, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
 
 import type { Vinyl, VinylPlay } from '../types';
+import * as service from '../services/vinyls';
 import VinylDetails from '../components/VinylDetails.vue';
 import AddVinylModal from '../components/AddVinylModal.vue';
 import ActivityList from '../components/ActivityList.vue';
-import * as service from '../services/vinyls';
 import ConfirmationModal from '../components/ConfirmationModal.vue';
+import WarningModal from '../components/WarningModal.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -19,6 +20,7 @@ const loading = ref(false);
 const error = ref(false);
 const showEditModal = ref(false);
 const showDeleteModal = ref(false);
+const showWarning = ref(false);
 
 const fetchVinylPlays = async (id: string) => {
   try {
@@ -60,17 +62,18 @@ const updateVinyl = async (data: Vinyl) => {
   try {
     vinyl.value = await service.updateVinyl(vinylId, data);
     showEditModal.value = false;
-  } catch (e) {
-    console.error(e);
+  } catch(e : any) {
+    showWarning.value = true;
   }
 }
 
 const deleteVinyl = async () => {
   try {
     await service.deleteVinyl(vinylId);
+    showDeleteModal.value = false
     router.push('/');
   } catch(e : any) {
-    alert(e.response.data);
+    showWarning.value = true;
   }
 }
 
@@ -80,8 +83,8 @@ const playVinyl = async () => {
   try {
     await service.playVinyl(vinylId, { sides });
     router.push('/activity');
-  } catch (e) {
-    console.error(e);
+  } catch(e : any) {
+    showWarning.value = true;
   }
 }
 
@@ -91,12 +94,13 @@ const playVinyl = async () => {
   <AddVinylModal v-if="showEditModal && vinyl" @close="showEditModal = false" :selected-vinyl="vinyl" @save-vinyl="updateVinyl" />
   <ConfirmationModal
     v-if="showDeleteModal && vinyl"
-    title="Delete Confirmation"
-    description="Are you sure you want to delete this vinyl from your catalog? Your plays for the vinyl won't be deleted"
+    title="Are you sure?"
+    description="Are you sure you want to delete this vinyl from your catalog? This action cannot be undone. Your plays for the vinyl won't be deleted"
     buttonText="Confirm"
     @close="showDeleteModal = false"
     @confirm="deleteVinyl"
   />
+  <WarningModal v-if="showWarning" @close="showWarning=false" />
   <div v-if="error" class="message error">There was an error loading the vinyl. Please try again later</div>
   <div v-else-if="loading" class="message">Loading...</div>
   <div v-else>

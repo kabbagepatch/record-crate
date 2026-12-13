@@ -4,6 +4,10 @@
   --color-bg-deep-muted: hsl(23, 20%, 39%);
   --color-bg-deeper: hsl(6, 27%, 15%);
 
+  --color-secondary: hsl(82, 12%, 32%);
+  --color-secondary-deep: hsl(82, 12%, 18%);
+  --color-secondary-light: hsl(81, 12%, 76%);
+
   --color-tile: hsl(74, 32%, 86%);
   --color-tile-hi: hsl(74, 32%, 86%);
   --color-tile-deep: hsl(74, 82%, 76%);
@@ -25,7 +29,7 @@
   --color-error: hsl(0, 57%, 54%);
   --color-error-muted: hsl(0, 45%, 60%);
 
-  font-family: Calibri, Helvetica, Arial, sans-serif;
+  font-family: "Manrope", Calibri, Helvetica, Arial, sans-serif;
   line-height: 1.6;
   font-weight: 400;
 
@@ -48,12 +52,12 @@ a {
 body {
   margin: 0;
   display: flex;
-  min-width: 380px;
+  min-width: 400px;
   min-height: calc(100vh - 50px);
 }
 
 h2 {
-  font-size: 1.8em;
+  font-size: 1.6em;
   line-height: 1.1;
   margin: 0;
   margin-bottom: 8px;
@@ -63,7 +67,7 @@ button {
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
-  font-size: 1em;
+  font-size: 0.8em;
   font-weight: 500;
   font-family: inherit;
   background-color: var(--color-bg-deep);
@@ -96,6 +100,6 @@ button:focus-visible {
 }
 
 .app-content {
-  padding: 0.5rem;
+  padding: 0.3rem;
   margin-bottom: 60px;
 }

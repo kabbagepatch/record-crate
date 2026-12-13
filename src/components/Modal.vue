@@ -2,12 +2,9 @@
 import { onMounted, ref } from 'vue';
 
 defineProps<{
+  warningMode?: boolean
   onClose?: any
 }>()
-
-const modalClick = (e: any) => {
-  e.stopPropagation();
-}
 
 const dialog = ref<HTMLDialogElement>();
 onMounted(() => dialog.value?.showModal());
@@ -16,7 +13,7 @@ onMounted(() => dialog.value?.showModal());
 <template>
   <dialog ref="dialog" aria-labelledby="modal-header" @close="onClose" @click.self="onClose">
     <div class="modal">
-      <header class="modal-header">
+      <header :class="`modal-header ${warningMode ? 'modal-header-warning' : ''}`">
         <slot name="header">
           This is the default title!
         </slot>
@@ -29,10 +26,9 @@ onMounted(() => dialog.value?.showModal());
       </section>
 
       <footer class="modal-footer">
-        <button class="cancel-button" @click="onClose">Cancel</button>
-        <slot name="footer">
-          This is the default footer!
-        </slot>
+        <button v-if="warningMode" @click="onClose">Ok</button>
+        <button v-else class="cancel-button" @click="onClose">Cancel</button>
+        <slot name="footer" />
       </footer>
     </div>
   </dialog>
@@ -50,6 +46,12 @@ dialog::backdrop {
   justify-content: center;
   align-items: center;
   z-index: 10;
+}
+
+dialog {
+  border: 2px solid var(--color-bg-deeper);
+  padding: 0;
+  border-radius: 10px;
 }
 
 .modal {
@@ -73,13 +75,17 @@ dialog::backdrop {
 
 .modal-header {
   color: var(--color-white);
-  background-color: var(--color-bg-deep);
+  background-color: var(--color-bg-deeper);
   margin-bottom: 15px;
   padding-bottom: 5px;
 }
 
+.modal-header-warning {
+  background-color: var(--color-error);
+}
+
 .modal-header h2 {
-  font-size: 1.6em;
+  font-size: 1.5em;
 }
 
 .modal-footer {

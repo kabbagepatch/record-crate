@@ -61,7 +61,8 @@ const toggleView = (v : 'tile' | 'list') => {
 <template>
   <div class="content">
     <div class="action-bar">
-      <input class="album-search" v-model="search" type="text" placeholder="Search crate..." @input="onSearch" :disabled="loading" />
+      <label for="album-search">Search Input</label>
+      <input id="album-search" v-model="search" type="text" placeholder="Search crate..." @input="onSearch" :disabled="loading" />
       <button :class="`view-toggle ${view === 'tile' ? 'selected' : ''}`" @click="toggleView('tile')">
         <img class="icon" src="../assets/icons/catalog.png" />
       </button>
@@ -90,6 +91,7 @@ const toggleView = (v : 'tile' | 'list') => {
   .action-bar {
     display: flex;
     align-items: center;
+    margin: 4px 0 12px 0;
   }
 
   .message {
@@ -108,27 +110,32 @@ const toggleView = (v : 'tile' | 'list') => {
     padding: 16px;
   }
 
-  .album-search {
+  label[for="album-search"]
+  {
+      display:none;
+  }
+
+  #album-search {
     width: 100%;
-    margin: 8px 0;
+    height: 19px;
     padding: 8px 16px;
     font-size: 16px;
-    border-radius: 20px;
+    border-radius: 10px;
     border: none;
-    background-color: var(--color-bg-deep);
+    background-color: var(--color-secondary);
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  .album-search::placeholder {
-    color: #e9edc9;
+  #album-search::placeholder {
+    color: var(--color-secondary-light);
     opacity: 1;
   }
 
   .view-toggle {
     height: 35px;
     padding: 10px 12px;
-    background-color: var(--color-bg-deep);
+    background-color: var(--color-secondary);
   }
 
   .icon {
@@ -136,13 +143,11 @@ const toggleView = (v : 'tile' | 'list') => {
   }
 
   .view-toggle.selected {
-    background-color: var(--color-bg-deeper);
+    background-color: var(--color-secondary-deep);
   }
 
   .view-toggle:nth-of-type(1) {
     border-radius: 0;
-    border-right: 1px solid var(--color-divider);
-    border-left: 1px solid var(--color-divider);
   }
 
   .view-toggle:nth-of-type(2) {

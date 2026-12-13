@@ -4,6 +4,7 @@ import { ref, computed, onMounted } from 'vue'
 import type { VinylPlay } from '../types';
 import { deleteVinylPlay, getVinylActivity } from '../services/vinyls';
 import ActivityList from '../components/ActivityList.vue';
+import WarningModal from '../components/WarningModal.vue';
 
 const vinylActivity = ref<VinylPlay[]>([]);
 const loading = ref(false);
@@ -40,11 +41,18 @@ const activityHistory = computed(() =>
 );
 
 const deletePlay = async (play: VinylPlay) => {
-  deleting.value = true;
-  await deleteVinylPlay(play.vinylId, play.playId);
-  deleting.value = false;
-  vinylActivity.value = vinylActivity.value.filter((a) => a.playId !== play.playId);
+  try {
+    deleting.value = true;
+    await deleteVinylPlay(play.vinylId, play.playId);
+    deleting.value = false;
+    vinylActivity.value = vinylActivity.value.filter((a) => a.playId !== play.playId);
+  } catch (e) {
+    showWarning.value = true;
+    deleting.value = false;
+  }
 }
+
+const showWarning = ref(false);
 
 </script>
 
@@ -83,6 +91,7 @@ const deletePlay = async (play: VinylPlay) => {
     </div>
   </div>
   <ActivityList :vinyl-plays="activityHistory" :deleting="deleting" @delete="deletePlay" />
+  <WarningModal v-if="showWarning" @close="showWarning=false" />
 </template>
 
 <style scoped>

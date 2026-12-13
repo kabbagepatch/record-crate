@@ -116,8 +116,8 @@ const toggleTrash = (row: ActivityItem) => {
   }
 
   .album-art {
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
     flex-shrink: 0;
   }
 
@@ -143,14 +143,14 @@ const toggleTrash = (row: ActivityItem) => {
 
   .album-sides {
     color: var(--color-text-subtle);
-    font-size: 14px;
+    font-size: 12px;
     flex-shrink: 0;
     white-space: nowrap;
   }
 
   .artist {
     color: var(--color-text-subtle);
-    font-size: 15px;
+    font-size: 14px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -159,11 +159,11 @@ const toggleTrash = (row: ActivityItem) => {
   .date, .time {
     text-align: right;
     margin-left: 4px;
-    font-size: 15px;
+    font-size: 12px;
   }
 
   .time {
     color: var(--color-text-subtle);
-    font-size: 14px;
+    font-size: 12px;
   }
 </style>

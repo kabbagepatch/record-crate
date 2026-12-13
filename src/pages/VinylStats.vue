@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
-import { getVinylActivity, getVinyls } from '../services/vinyls';
+
 import type { Vinyl, VinylPlay } from '../types';
+import { getVinylActivity, getVinyls } from '../services/vinyls';
 
 const plays = ref<VinylPlay[]>([]);
 const vinyls = ref<Vinyl[]>([]);
@@ -239,7 +240,7 @@ const barHeight = (count: number, max: number) =>
   }
 
   .section {
-    margin: 10px 5px 16px 5px;
+    margin: 8px 5px;
   }
 
   .section-title {
@@ -276,13 +277,13 @@ const barHeight = (count: number, max: number) =>
 
   .bar {
     width: 100%;
-    background-color: var(--color-tile);
+    background-color: var(--color-secondary);
     border-radius: 2px 2px 0 0;
     min-height: 2px;
   }
 
   .bar-active {
-    background-color: var(--color-tile-deep);
+    background-color: var(--color-secondary-deep);
   }
 
   .bar-label {
@@ -299,7 +300,7 @@ const barHeight = (count: number, max: number) =>
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 6px 12px;
+    padding: 2px;
     margin: 4px 0;
     border-radius: 6px;
     cursor: pointer;
@@ -311,9 +312,10 @@ const barHeight = (count: number, max: number) =>
   }
 
   .top-item-art {
-    width: 64px;
-    height: 64px;
+    width: 80px;
+    height: 80px;
     flex-shrink: 0;
+    border-radius: 6px;
   }
 
   .top-item-info {

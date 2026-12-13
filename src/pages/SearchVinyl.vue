@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+
 import VinylList from '../components/VinylList.vue';
 import { getVinyls, searchVinyls } from '../services/vinyls';
-import type { Vinyl } from '../types';
 import { getMe } from '../services/users.ts';
+import type { Vinyl } from '../types';
 
 const router = useRouter();
 const route = useRoute();
@@ -64,7 +65,8 @@ const onSearch = (e: Event) => {
       router.push({ query: { search: search.value.trim() } });
       searchAlbum(search.value.trim());
     } else {
-      alert('You have reached the guest search limit. Please complete sign up to continue.');
+      error.value = true;
+      errorMessage.value = 'You have reached the guest search limit. Please complete sign up to continue.';
     }
   } else {
     results.value = [];
@@ -101,7 +103,7 @@ onMounted(() => {
     <div class="message">Add New Records to Crate</div>
     <div v-if="user && !user.email" class="message">You have {{ user.anonymousDiscogsRequestsRemaining }} searches remaining</div>
   </div>
-  <div v-else>
+  <div class="content" v-else>
     <div v-if="existingVinyls.length" >
       <h3 class="section-title">Already in Crate</h3>
       <VinylList :vinyls="existingVinyls" />
@@ -145,33 +147,37 @@ onMounted(() => {
   .action-bar {
     display: flex;
     align-items: center;
+    margin: 4px 0 12px 0;
   }
 
   .album-search {
-    margin: 8px 0;
     width: calc(100% - 16px);
-    padding: 10px 16px;
-    height: 20px;
+    padding: 8px 16px;
+    height: 19px;
     font-size: 16px;
-    border-radius: 20px;
+    border-radius: 10px;
     border: none;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
-    background-color: var(--color-bg-deep);
+    background-color: var(--color-secondary);
   }
 
   .album-search::placeholder {
-    color: #e9edc9;
+    color: var(--color-secondary-light);
     opacity: 1;
   }
 
   .search-button {
-    width: 50px;
-    height: 40px;
-    padding: 8px;
+    width: 45px;
+    height: 35px;
+    padding: 6px 8px;
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
-    background-color: var(--color-bg-deeper);
+    background-color: var(--color-secondary-deep);
+  }
+
+  .content {
+    padding: 0 4px;
   }
 
   .messages {

@@ -35,7 +35,7 @@ const onLogout = async () => {
   <div class="header">
     <a href="/" :style="{ color: 'var(--color-white)' }">
       <div class="title">
-        <img :style="{ width: '36px', height: '36px' }" src="./assets/vinyl.png" />
+        <img :style="{ width: '32px', height: '32px' }" src="./assets/vinyl.png" />
         <h1>{{ $route.path.includes('/stats') ? 'Vinyl Stats' : ($route.path.includes('/activity') ? 'Turntable Activity' : 'Record Crate') }}</h1>
       </div>
     </a>
@@ -64,8 +64,8 @@ const onLogout = async () => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px;
-    height: 44px;
+    padding: 10px 8px;
+    height: 32px;
     background-color: var(--color-bg-deeper);
   }
 
@@ -76,10 +76,10 @@ const onLogout = async () => {
   }
 
   .title h1 {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .icon-button {
-    margin-right: 0px;
+    margin-right: -4px;
   }
 </style>
