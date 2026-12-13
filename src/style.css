@@ -44,9 +44,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  text-decoration: inherit;
+html {
+  touch-action: pan-x pan-y;
 }
 
 body {
@@ -60,6 +59,11 @@ h2 {
   line-height: 1.1;
   margin: 0;
   margin-bottom: 8px;
+}
+
+a {
+  font-weight: 500;
+  text-decoration: inherit;
 }
 
 button {
