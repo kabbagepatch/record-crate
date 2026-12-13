@@ -6,6 +6,7 @@ import PWABadge from './components/PWABadge.vue';
 import { currentUser, userLoaded } from './firebaseApp';
 import { getMe, signOut } from './services/users';
 import NavBar from './components/NavBar.vue';
+import ConfirmationModal from './components/ConfirmationModal.vue';
 
 const router = useRouter();
 
@@ -20,12 +21,22 @@ watch(currentUser, (newValue) => {
   }
 });
 
-const onLogout = async () => {
+const showModal = ref(false);
+const logoutUser = async () => {
   try {
     await signOut();
     router.replace('/login');
   } catch (e) {
     console.error(e);
+  } finally {
+    showModal.value = false;
+  }
+}
+const onLogout = () => {
+  if (isGuest) {
+    showModal.value = true;
+  } else {
+    logoutUser();
   }
 }
 
@@ -33,6 +44,14 @@ const onLogout = async () => {
 
 <template>
   <div class="header">
+    <ConfirmationModal
+      v-if="showModal"
+      title="Before you go"
+      description="You are in guest mode. Logging out will end your guest session, and you will lose any vinyls you have saved in your catalog. Are you sure you want to log out?"
+      button-text="Logout"
+      @confirm="logoutUser"
+      @close="showModal = false"
+    />
     <a href="/" :style="{ color: 'var(--color-white)' }">
       <div class="title">
         <img :style="{ width: '32px', height: '32px' }" src="./assets/vinyl.png" />

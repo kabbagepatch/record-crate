@@ -6,12 +6,13 @@ defineProps<{
   description: string,
   buttonText: string,
   onConfirm: Function,
+  onClose?: Function,
 }>();
 
 </script>
 
 <template>
-  <Modal>
+  <Modal @close="onClose">
     <template #header>
       <h2 class="modal-title">{{ title }}</h2>
     </template>

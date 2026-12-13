@@ -151,12 +151,7 @@ const fieldUpdate = () => {
   </div>
 </template>
 
-<style scoped>
-  a {
-    color: var(--color-bg-deep);
-    text-decoration: underline;
-  }
-  
+<style scoped>  
   .container {
     display: flex;
     flex-direction: column;

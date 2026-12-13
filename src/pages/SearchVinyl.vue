@@ -63,7 +63,6 @@ const onSearch = (e: Event) => {
     if (user.value.anonymousDiscogsRequestsRemaining > 0) {
       user.value.anonymousDiscogsRequestsRemaining--;
       router.push({ query: { search: search.value.trim() } });
-      searchAlbum(search.value.trim());
     } else {
       error.value = true;
       errorMessage.value = 'You have reached the guest search limit. Please complete sign up to continue.';
@@ -77,7 +76,7 @@ const user = ref<any>(null);
 onMounted(() => {
   getMe().then((me) => {
     user.value = me;
-    if (me && me.email && search.value) {
+    if (me && (me.email || me.anonymousDiscogsRequestsRemaining > 0) && search.value) {
       searchAlbum(search.value.trim());
     }
   });
@@ -101,7 +100,10 @@ onMounted(() => {
   <div v-else-if="loading" class="message">Searching...</div>
   <div v-else-if="!results.length" class="messages">
     <div class="message">Add New Records to Crate</div>
-    <div v-if="user && !user.email" class="message">You have {{ user.anonymousDiscogsRequestsRemaining }} searches remaining</div>
+    <div v-if="user && !user.email" class="message">
+      <div>You have {{ user.anonymousDiscogsRequestsRemaining }} searches remaining</div>
+      <div><a @click="$router.push('/login')">Sign up</a> to keep searching.</div>
+    </div>
   </div>
   <div class="content" v-else>
     <div v-if="existingVinyls.length" >

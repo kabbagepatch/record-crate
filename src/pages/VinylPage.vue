@@ -97,8 +97,8 @@ const playVinyl = async () => {
     title="Are you sure?"
     description="Are you sure you want to delete this vinyl from your catalog? This action cannot be undone. Your plays for the vinyl won't be deleted"
     buttonText="Confirm"
-    @close="showDeleteModal = false"
     @confirm="deleteVinyl"
+    @close="showDeleteModal = false"
   />
   <WarningModal v-if="showWarning" @close="showWarning=false" />
   <div v-if="error" class="message error">There was an error loading the vinyl. Please try again later</div>
