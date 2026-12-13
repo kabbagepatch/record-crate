@@ -29,18 +29,20 @@ defineProps<{
 
 <style scoped>
   .albums {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     padding: 8px 0;
   }
 
+  @media (min-width: 540px) {
+    .albums {
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    }
+  }
+
   .album-tile {
     position: relative;
-    width: 116px;
-    height: 170px;
     background-color: var(--color-tile);
     padding-bottom: 16px;
     border-radius: 5px;
@@ -56,6 +58,8 @@ defineProps<{
   .album-art {
     position: relative;
     width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
     border-radius: 5px;
   }
   

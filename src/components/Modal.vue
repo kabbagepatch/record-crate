@@ -61,7 +61,7 @@ dialog {
   overflow-x: auto;
   display: flex;
   flex-direction: column;
-  min-width: 350px;
+  min-width: min(350px, calc(100vw - 40px));
 }
 
 .modal-header, .modal-footer {

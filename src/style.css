@@ -52,7 +52,6 @@ a {
 body {
   margin: 0;
   display: flex;
-  min-width: 400px;
   min-height: calc(100vh - 50px);
 }
 
