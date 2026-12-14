@@ -117,8 +117,8 @@ const playVinyl = async () => {
         <img class="icon" src="../assets/icons/delete.png" />
       </button>
     </div>
-    <h3 class="subheader">Play Activity</h3>
-    <ActivityList v-if="plays" :vinyl-plays="plays" />
+    <h3 v-if="plays && plays.length > 0" class="subheader">Play Activity</h3>
+    <ActivityList v-if="plays && plays.length > 0" :vinyl-plays="plays" />
   </div>
 </template>
 

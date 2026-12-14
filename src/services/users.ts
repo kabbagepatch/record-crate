@@ -37,10 +37,17 @@ export const guestSignUp = async (email : string, password : string, name : stri
   }
   await linkWithCredential(user, credential);
   
-  await service.put(`/users/me`, { name }, { headers: { Authorization: `Bearer ${await user.getIdToken(true)}` } },
-    // @ts-ignore
-    { cache: { update: { [CACHE_KEYS.ME]: 'delete' } } }
-  );
+  try {
+    await service.put(`/users/me`, { name },
+      { 
+        headers: { Authorization: `Bearer ${await user.getIdToken(true)}` },
+        // @ts-ignore
+        cache: { update: { [CACHE_KEYS.ME]: 'delete' } }
+      },
+    );
+  } catch (e) {
+    console.error(e);
+  }
 }
 
 export const signIn = async (email : string, password : string) => {

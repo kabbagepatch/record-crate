@@ -36,12 +36,17 @@ export const auth = initializeAuth(firebaseApp, {
 export const currentUser = ref<User | null>(null);
 export const userLoaded = ref(false)
 onAuthStateChanged(auth, user => {
-  console.log("onAuthStateChanged", user);
+  const previousUid = currentUser.value?.uid;
   currentUser.value = user;
-  if (user && (user.emailVerified || user.isAnonymous)) localStorage.setItem('signed-in', '1');
-  else {
+  if (user && (user.emailVerified || user.isAnonymous)) {
+    localStorage.setItem('signed-in', '1');
+  } else {
     localStorage.removeItem('signed-in');
     localStorage.removeItem('catalog-data');
+  }
+  if (previousUid && previousUid !== user?.uid) {
+    localStorage.removeItem('catalog-data');
+    window.location.replace('/');
   }
   userLoaded.value = true;
 });

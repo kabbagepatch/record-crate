@@ -1,33 +1,21 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
 
 import PWABadge from './components/PWABadge.vue';
 import { currentUser, userLoaded } from './firebaseApp';
-import { getMe, signOut } from './services/users';
+import { signOut } from './services/users';
 import NavBar from './components/NavBar.vue';
 import ConfirmationModal from './components/ConfirmationModal.vue';
 
-const router = useRouter();
-
 const isGuest = ref(false);
 watch(currentUser, (newValue) => {
-  if (newValue) {
-    getMe().then((me) => {
-      isGuest.value = (me && !me.email);
-    }).catch((e) => {
-      if (e?.status !== 404) console.error(e);
-      isGuest.value = true;
-    });
-  }
+  isGuest.value = newValue?.isAnonymous || false;
 });
 
 const showModal = ref(false);
 const logoutUser = async () => {
   try {
     await signOut();
-    localStorage.removeItem('catalog-data');
-    router.replace('/login');
   } catch (e) {
     console.error(e);
   } finally {
@@ -35,7 +23,7 @@ const logoutUser = async () => {
   }
 }
 const onLogout = () => {
-  if (isGuest.value) {
+  if (currentUser.value?.isAnonymous) {
     showModal.value = true;
   } else {
     logoutUser();

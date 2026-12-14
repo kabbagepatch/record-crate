@@ -20,21 +20,13 @@ const error = ref('');
 const guestMode = ref(false);
 const requestInProgress = ref(false);
 
-if (userLoaded.value && currentUser.value && currentUser.value.emailVerified) {
+if (userLoaded.value && currentUser.value?.emailVerified) {
   router.replace('/');
-} else if (userLoaded.value && currentUser.value && !currentUser.value.emailVerified && !currentUser.value.isAnonymous) {
+} else if (userLoaded.value && currentUser.value?.isAnonymous) {
+  state.value = 'Sign up';
+  guestMode.value = true;
+} else if (userLoaded.value && currentUser.value) {
   state.value = 'Verify email';
-}
-if (userLoaded.value && currentUser.value) {
-  getMe().then((me) => {
-    console.log('me', me);
-    if (me && !me.email) {
-      state.value = 'Sign up';
-      guestMode.value = true;
-    }
-  }).catch((e) => {
-    console.log(e);
-  });
 }
 
 const buttonText = computed(() => {

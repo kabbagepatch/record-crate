@@ -14,18 +14,19 @@ const vinylId = route.params.id as string;
 
 const vinyl = ref<Vinyl>();
 
+const showWarning = ref(false);
+const warningDescription = ref('');
+
 const getDiscogsVinyl = async (id: string) => {
   try {
     vinyl.value = await service.getDiscogsVinyl(id);
   } catch (e) {
     console.error(e);
+    showWarning.value = true;
   }
 }
 watch(() => vinylId, getDiscogsVinyl);
 onMounted(() => getDiscogsVinyl(vinylId));
-
-const showWarning = ref(false);
-const warningDescription = ref('');
 
 const onAddVinyl = async () => {
   if (!vinyl.value) return;
