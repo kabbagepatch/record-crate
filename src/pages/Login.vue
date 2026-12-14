@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { currentUser, userLoaded } from '../firebaseApp';
-import { guestLogin, guestSignUp, resetPassword, signIn, signUp, verifyEmail, getMe } from '../services/users';
+import { guestLogin, guestSignUp, resetPassword, signIn, signUp, verifyEmail } from '../services/users';
 import { FirebaseError } from 'firebase/app';
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
